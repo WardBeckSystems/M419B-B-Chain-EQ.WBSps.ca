@@ -70,7 +70,7 @@ const PANEL: Panel = {
 /** What one M419B shows. */
 export interface M419BView {
   /** The output the faders show (a name of the group; `sel`, the selected output, is set by the XTM (Ward-Beck XTM console) src/views/cinema-view.ts). */
-  sel: string;
+  selected: string;
   /** Its 31 gains, decibels. */
   gains: readonly number[];
   /** The outputs the room's FORMAT plays. Why: the others' keys are dim. */
@@ -85,11 +85,11 @@ const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]
  * Gives the HTML of the M419B of group `group`: the module id is `M419B.<group>` (`data-ir-mod` of its faders and
  * FLAT, `data-bce-sel` on its output keys). Why: the CINEMA rack draws one for each group.
  */
-export function m419bHtml(group: BChainGroup, view: M419BView, first = false): string {
+export function cinemaChainModuleHtml(group: BChainGroup, view: M419BView, first = false): string {
   const id = `M419B.${group.id}`;
   const settings: Record<string, Setting> = Object.fromEntries(CENTRES.map((_, band) => [`g${band + 1}`, view.gains[band] ?? 0]));
-  const keys = group.channels.map((channel) => `<button type="button" class="wbs-key bce-key${channel === view.sel ? ' active' : ''}${view.played(channel) ? '' : ' bce-off'}" data-bce-sel="${escapeHtml(channel)}" data-bce-mod="${id}" aria-pressed="${channel === view.sel}" title="${escapeHtml(`the faders show ${channel}'s B-chain${view.played(channel) ? '' : ' (not in the room\'s FORMAT)'}`)}">${escapeHtml(channel)}</button>`).join('');
-  const html = { keys: `<div class="bce-head">${dotName(view.sel, 4, 'bce-scr', view.played(view.sel) ? 'green' : 'red')}<div class="bce-keys">${keys}</div></div>` };
+  const keys = group.channels.map((channel) => `<button type="button" class="wbs-key bce-key${channel === view.selected ? ' active' : ''}${view.played(channel) ? '' : ' bce-off'}" data-bce-sel="${escapeHtml(channel)}" data-bce-mod="${id}" aria-pressed="${channel === view.selected}" title="${escapeHtml(`the faders show ${channel}'s B-chain${view.played(channel) ? '' : ' (not in the room\'s FORMAT)'}`)}">${escapeHtml(channel)}</button>`).join('');
+  const html = { keys: `<div class="bce-head">${dotName(view.selected, 4, 'bce-scr', view.played(view.selected) ? 'green' : 'red')}<div class="bce-keys">${keys}</div></div>` };
   return `<div class="ir-slot bce-slot" data-rack-units="3" style="--rack-units:3"${first ? ' data-rack-break="rack"' : ''}>
     <section class="wbs-mod ir-mod bce-mod" data-bce="${group.id}" aria-label="M419B B-CHAIN EQ ${group.title}">
       <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>M419B</span></div>

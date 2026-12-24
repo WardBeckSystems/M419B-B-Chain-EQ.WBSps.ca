@@ -209,7 +209,7 @@ Crate [`wbs-bchain`](https://github.com/WardBeckSystems/M419B-B-Chain-EQ.WBSps.c
 | `const CENTRES` | [web/M419B.ts](web/M419B.ts) | The 31 centres, Hz (rust: THIRD_OCTAVES). |
 | `const GROUPS` | [web/M419B.ts](web/M419B.ts) | The three groups of a 7.2.4 room. |
 | `const fader` | [web/M419B.ts](web/M419B.ts) | The fader of band `i` (0 … 30). |
-| `m419bHtml(g, v, first)` | [web/M419B.ts](web/M419B.ts) | Gives the HTML of the M419B of group `g`: the module id is `M419B.<group>` (data-ir-mod of its faders and FLAT, data-bce-sel on its output keys). |
+| `cinemaChainModuleHtml(g, v, first)` | [web/M419B.ts](web/M419B.ts) | Gives the HTML of the M419B of group `g`: the module id is `M419B.<group>` (data-ir-mod of its faders and FLAT, data-bce-sel on its output keys). |
 
 `data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-bce`, `data-bce-mod`, `data-bce-sel`, `data-rack-break`, `data-rack-units`.
 <!-- /made:hooks -->
@@ -262,14 +262,14 @@ npm install && npx vite
 - **As a face**: the XTM mounts this repo as `B-Chain-EQ.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/cinema-view.ts`):
 
   ```ts
-  import { GROUPS, m419bHtml, fader } from '../../B-Chain-EQ.WBSps.ca/web/M419B';
+  import { GROUPS, cinemaChainModuleHtml, fader } from '../../B-Chain-EQ.WBSps.ca/web/M419B';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
 
 - **In a Rust program:** the crate `wbs-bchain` is one output's 31 bands, with no Tap and no thread. Make one `BChain` for
   each loudspeaker, `set` its gains, then `run` each sample. See [rust/examples/use_it.rs](rust/examples/use_it.rs).
-- **In a page:** `m419bHtml` in [web/M419B.ts](web/M419B.ts) only draws. The page gives it the gains and handles the faders.
+- **In a page:** `cinemaChainModuleHtml` in [web/M419B.ts](web/M419B.ts) only draws. The page gives it the gains and handles the faders.
 - It has no API and no flow of its own: the M419 runs it.
 
 ## Test
