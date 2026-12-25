@@ -193,23 +193,23 @@ Crate [`wbs-bchain`](https://github.com/WardBeckSystems/M419B-B-Chain-EQ.WBSps.c
 | Public item | What it does |
 |---|---|
 | `const BANDS: usize = 31` | The bands. |
-| `const EQ_DB: f64 = 12.0` | The gain range of a band, dB. |
+| `const EQ_DB: f64 = 12.0` | The gain range of a band, decibels. |
 | `struct BChain` | One output's B-chain: the gains and the bells they make. |
 | `fn new(rate: u32) -> BChain` (`BChain`) | Makes a flat B-chain at `rate`. |
-| `fn set(&mut self, gains: &[f64; BANDS], rate: u32)` (`BChain`) | Sets the 31 gains (dB, clamped to ±EQ_DB) and the rate, and designs the bells again (a flat band is no bell; a band above 0.45 × the rate is left out). |
-| `fn gains(&self) -> &[f64; BANDS]` (`BChain`) | The gains now, dB. |
-| `fn run(&mut self, x: f64) -> f64` (`BChain`) | Runs one sample through the bells. |
-| `fn db(&self, hz: f64) -> f64` (`BChain`) | Gives the response at `hz`, dB. |
+| `fn set(&mut self, gains: &[f64; BANDS], rate: u32)` (`BChain`) | Sets the 31 gains (decibels, clamped to ±`EQ_DB`) and the rate, and designs the bells again (a flat band is no bell; a band above 0.45 × the rate is left out). |
+| `fn gains(&self) -> &[f64; BANDS]` (`BChain`) | The gains now, decibels. |
+| `fn run(&mut self, sample: f64) -> f64` (`BChain`) | Runs one sample through the bells. |
+| `fn db(&self, frequency: f64) -> f64` (`BChain`) | Gives the response at `frequency` hertz, decibels. |
 
 ### Face
 
 | Export | File | What it is |
 |---|---|---|
 | `const BANDS` | [web/M419B.ts](web/M419B.ts) | The bands and their gain range. |
-| `const CENTRES` | [web/M419B.ts](web/M419B.ts) | The 31 centres, Hz (rust: THIRD_OCTAVES). |
+| `const CENTRES` | [web/M419B.ts](web/M419B.ts) | The 31 centres, hertz (rust: `THIRD_OCTAVES`). |
 | `const GROUPS` | [web/M419B.ts](web/M419B.ts) | The three groups of a 7.2.4 room. |
-| `const fader` | [web/M419B.ts](web/M419B.ts) | The fader of band `i` (0 … 30). |
-| `cinemaChainModuleHtml(g, v, first)` | [web/M419B.ts](web/M419B.ts) | Gives the HTML of the M419B of group `g`: the module id is `M419B.<group>` (data-ir-mod of its faders and FLAT, data-bce-sel on its output keys). |
+| `const fader` | [web/M419B.ts](web/M419B.ts) | The fader of band `band` (0 … 30). |
+| `cinemaChainModuleHtml(group, view, first)` | [web/M419B.ts](web/M419B.ts) | Gives the HTML of the M419B of group `group`: the module id is `M419B.<group>` (`data-ir-mod` of its faders and FLAT, `data-bce-sel` on its output keys). |
 
 `data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-bce`, `data-bce-mod`, `data-bce-sel`, `data-rack-break`, `data-rack-units`.
 <!-- /made:hooks -->
@@ -227,17 +227,17 @@ wbs-bchain = { path = "../../B-Chain-EQ.WBSps.ca/rust" }
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 
 ```rust
-//! One output, 6 dB up at 1 kHz. Run: `cargo run -p wbs-bchain --example use_it`.
+//! One output, 6 decibels up at 1 kilohertz. Run: `cargo run -p wbs-bchain --example use_it`.
 use wbs_bchain::{BChain, BANDS, THIRD_OCTAVES};
 
 fn main() {
     let mut gains = [0.0; BANDS];
-    gains[THIRD_OCTAVES.iter().position(|hz| *hz == 1000.0).unwrap()] = 6.0;
-    let mut eq = BChain::new(48000);
-    eq.set(&gains, 48000);
-    let out: Vec<f64> = (0..480).map(|i| eq.run((i as f64 * 0.1309).sin() * 0.1)).collect();
+    gains[THIRD_OCTAVES.iter().position(|centre| *centre == 1000.0).unwrap()] = 6.0;
+    let mut chain = BChain::new(48000);
+    chain.set(&gains, 48000);
+    let out: Vec<f64> = (0..480).map(|sample_index| chain.run((sample_index as f64 * 0.1309).sin() * 0.1)).collect();
     assert_eq!(out.len(), 480);
-    assert!((eq.db(1000.0) - 6.0).abs() < 0.05);
+    assert!((chain.db(1000.0) - 6.0).abs() < 0.05);
 }
 ```
 
@@ -270,7 +270,7 @@ npm install && npx vite
 - **In a Rust program:** the crate `wbs-bchain` is one output's 31 bands, with no Tap and no thread. Make one `BChain` for
   each loudspeaker, `set` its gains, then `run` each sample. See [rust/examples/use_it.rs](rust/examples/use_it.rs).
 - **In a page:** `cinemaChainModuleHtml` in [web/M419B.ts](web/M419B.ts) only draws. The page gives it the gains and handles the faders.
-- It has no API and no flow of its own: the M419 runs it.
+- The M419B has no API route and no flow of its own. The M419 runs it: see [Set the B-chain](#set-the-b-chain).
 
 ## Test
 
@@ -282,12 +282,41 @@ node tools/module-test.mjs B-Chain-EQ.WBSps.ca
 ```
 <!-- /made:test -->
 
+## Set the B-chain
+
+The M419B writes to `POST /api/cinema`. Name the output as `GET /api/cinema` gives it (`L`, `C`, `LSS` …).
+
+| Body | What it does |
+|---|---|
+| `{"eq": {"C": {"18": 6}}}` | Sets band 18 (1 … 31) of output C to +6 dB (−12 … +12) |
+| `{"eq": {"C": [31 values]}}` | Sets all 31 bands of output C |
+| `{"flat": "C"}` | Sets the 31 bands of output C to 0 dB |
+| `{"flat": "all"}` | Sets the bands of all outputs to 0 dB |
+
+The Tap refuses a body with a wrong field, and then changes nothing.
+
+## MIDI 2.0
+
+The M419B uses the MIDI 2.0 device of the M419 (plugin `cinema`, bucket MONITORING). This profile is a draft.
+The 31 faders are not parameters. Thus MIDI 2.0 cannot set them: use the API.
+
+The draft profile is in [midi/README.md](midi/README.md) and `midi/profile.json`. A tool writes these files: do not edit them.
+
 ## How it works
 
 `rust/src/lib.rs`, crate `wbs-bchain`: one `BChain` per output, 31 bells (Ward-Beck-Plugin-Core's filter-design,
 matched bells a third of an octave wide); a flat band is no bell, a band above 0.45 × the rate is left out. The M419
 (`wbs-cinema`) runs thirteen of them after its decoder and before each output's DELAY, LEVEL and MUTE; the gains come
 in `POST /api/cinema {"eq": {"<output>": [31 dB] or {"<band 1-31>": dB}}}` and `{"flat": "<output>"}`.
+
+## Install and deploy
+
+The Audio Tap contains this module. The module has no install step of its own.
+
+1. Install the Tap: [Linux steps](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap/blob/main/linux/README.md). Linux is the only build that is tested with system audio.
+2. Open <https://xtm.wbsps.ca>. With the `-site` download, you can open <http://localhost:8467/> with no network.
+
+To deploy a change, commit it in this repository. Then move the submodule pointer in the XTM and in the Tap.
 
 ## Layout
 
