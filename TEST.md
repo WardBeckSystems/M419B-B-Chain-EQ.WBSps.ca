@@ -2,6 +2,10 @@
 
 ## Automated
 
+From a clone of this repository alone: `node test/run.mjs` (it fetches the shell that
+[module-interface.json](module-interface.json) names and writes `test/results/`; the guide is "Test a module" in the XTM's
+[docs/SDK.md](https://github.com/WardBeckSystems/XTM.WBSps.ca/blob/main/docs/SDK.md#test-a-module)).
+
 `cargo test -p wbs-bchain` in the Audio Tap (where this repo is `modules/B-Chain-EQ.WBSps.ca`). Known answers:
 
 - **flat_passes_untouched**: a flat B-chain passes every sample exactly; 0 dB at 1 kHz.
