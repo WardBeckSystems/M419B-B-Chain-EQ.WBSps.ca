@@ -23,6 +23,7 @@
 import { panelHtml, type Panel, type PanelItem, type PanelKnob, type Setting } from '../../src/modules/insert-rack';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
 import './M419B.css';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The bands and their gain range. Why: rust/src/lib.rs `BANDS`, `EQ_DB`. */
 export const BANDS = 31, GAIN_RANGE_DECIBELS = 12;
@@ -78,17 +79,15 @@ export interface M419BView {
   online: boolean;
 }
 
-/** Escapes text for HTML (HyperText Markup Language). */
-const escapeHtml = (text: unknown): string => String(text ?? '').replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]!));
 
 /**
- * Gives the HTML of the M419B of group `group`: the module id is `M419B.<group>` (`data-ir-mod` of its faders and
+ * Gives the HTML (HyperText Markup Language) of the M419B of group `group`: the module id is `M419B.<group>` (`data-ir-mod` of its faders and
  * FLAT, `data-bce-sel` on its output keys). Why: the CINEMA rack draws one for each group.
  */
 export function cinemaChainModuleHtml(group: BChainGroup, view: M419BView, first = false): string {
   const id = `M419B.${group.id}`;
   const settings: Record<string, Setting> = Object.fromEntries(CENTRES.map((_, band) => [`g${band + 1}`, view.gains[band] ?? 0]));
-  const keys = group.channels.map((channel) => `<button type="button" class="wbs-key bce-key${channel === view.selected ? ' active' : ''}${view.played(channel) ? '' : ' bce-off'}" data-bce-sel="${escapeHtml(channel)}" data-bce-mod="${id}" aria-pressed="${channel === view.selected}" title="${escapeHtml(`the faders show ${channel}'s B-chain${view.played(channel) ? '' : ' (not in the room\'s FORMAT)'}`)}">${escapeHtml(channel)}</button>`).join('');
+  const keys = group.channels.map((channel) => `<button type="button" class="wbs-key bce-key${channel === view.selected ? ' active' : ''}${view.played(channel) ? '' : ' bce-off'}" data-bce-sel="${escapeMarkup(channel)}" data-bce-mod="${id}" aria-pressed="${channel === view.selected}" title="${escapeMarkup(`the faders show ${channel}'s B-chain${view.played(channel) ? '' : ' (not in the room\'s FORMAT)'}`)}">${escapeMarkup(channel)}</button>`).join('');
   const html = { keys: `<div class="bce-head">${dotName(view.selected, 4, 'bce-scr', view.played(view.selected) ? 'green' : 'red')}<div class="bce-keys">${keys}</div></div>` };
   return `<div class="ir-slot bce-slot" data-rack-units="3" style="--rack-units:3"${first ? ' data-rack-break="rack"' : ''}>
     <section class="wbs-mod ir-mod bce-mod" data-bce="${group.id}" aria-label="M419B B-CHAIN EQ ${group.title}">
