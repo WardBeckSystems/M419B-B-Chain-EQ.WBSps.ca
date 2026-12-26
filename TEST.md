@@ -30,3 +30,11 @@ Start the Audio Tap and open the XTM, MONITORING ▸ CINEMA, the second bucket.
 3. FLAT puts the shown output back to 0 dB.
 
 Last test by hand: not recorded.
+
+## Test this repository alone
+
+A clone of this repository is enough: the shared crates come from git.
+
+```sh
+cargo test --locked --manifest-path rust/Cargo.toml
+```
