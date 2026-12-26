@@ -324,6 +324,14 @@ To deploy a change, commit it in this repository. Then move the submodule pointe
 - `web/`: the face (M419B.ts, M419B.css), drawn by the XTM's CINEMA bucket (src/views/cinema-view.ts).
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
 
+## Test this repository alone
+
+A clone of this repository is enough: the shared crates come from git.
+
+```sh
+cargo test --locked --manifest-path rust/Cargo.toml
+```
+
 ## Licence
 
 Apache License 2.0. Copyright (c) 2016 Tony Kuzub, contributor and maintainer. Ward-Beck Systems is a trademark.
