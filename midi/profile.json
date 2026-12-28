@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -353,6 +354,37 @@
           "max": 30.0,
           "step": 0.5,
           "unit": "ms"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M419B/design",
+          "label": "BELL DESIGN",
+          "role": "control",
+          "parameters": []
+        },
+        {
+          "name": "M419B/bells",
+          "label": "31 THIRD OCTAVE BELLS",
+          "role": "filter",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M419B/design",
+          "destination": "M419B/bells",
+          "control": true
+        },
+        {
+          "source": "M419/noise_switch",
+          "destination": "M419B/bells",
+          "control": false
+        },
+        {
+          "source": "M419B/bells",
+          "destination": "M419/delay",
+          "control": false
         }
       ]
     }

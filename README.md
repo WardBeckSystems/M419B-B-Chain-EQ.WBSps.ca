@@ -1,5 +1,26 @@
 # M419B B-Chain EQ
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M419B B-Chain EQ
+
+```mermaid
+flowchart LR
+    M419B__design[["BELL DESIGN"]]
+    M419B__bells["31 THIRD OCTAVE BELLS"]
+    M419B__design -.-> M419B__bells
+    M419__noise_switch --> M419B__bells
+    M419B__bells --> M419__delay
+    M419__noise_switch["M419 · NOISE SWITCH"]:::outside
+    M419__delay["M419 · OUTPUT DELAY"]:::outside
+    classDef outside stroke-dasharray: 4 4
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|

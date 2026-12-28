@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "devices": [
+    {
+      "device": "M419B",
+      "title": "B-Chain EQ",
+      "plugin": "cinema",
+      "source": [
+        "rust/src/lib.rs"
+      ],
+      "blocks": [
+        {
+          "id": "design",
+          "label": "BELL DESIGN",
+          "role": "control",
+          "does": "31 third-octave gains, clamped to +/-12 dB; flat bands and bands above 0.45 x rate get no section"
+        },
+        {
+          "id": "bells",
+          "label": "31 THIRD OCTAVE BELLS",
+          "role": "filter",
+          "does": "Cascade of magnitude-matched bells, 20 Hz to 20 kHz, one third octave wide, one chain per output; state kept on change"
+        }
+      ],
+      "connections": [
+        [
+          "design",
+          "bells",
+          "control"
+        ],
+        [
+          "M419:noise_switch",
+          "bells"
+        ],
+        [
+          "bells",
+          "M419:delay"
+        ]
+      ]
+    }
+  ]
+}
