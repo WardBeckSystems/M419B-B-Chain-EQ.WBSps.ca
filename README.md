@@ -42,6 +42,62 @@ group of outputs of a 7.2.4 room.
 | SURROUND | Lss Rss Lrs Rrs |
 | HEIGHTS | Ltf Rtf Ltr Rtr |
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M419B B-Chain EQ
+
+#### What it is for
+
+The M419B corrects the tone of each loudspeaker in a cinema. The B-chain is the path from the processor to the listener: amplifier, loudspeaker and room. Each output has its own 31 faders.
+
+#### How it works
+
+The M419B has no RECEIVER. It works inside the M419 Cinema Processor, on the way to its outputs. One module has the front outputs, one the surround outputs and one the height outputs. The faders show one output at a time.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Output screen** | Names the output that the faders show. It is green when the output plays, and red when the FORMAT of the M419 does not have it. |
+| 2 | **Output keys** | Select the output that the faders show. FRONT has L, R, C, LFE1 and LFE2; the other modules have the surround and the height outputs. |
+| 3 | **Faders** | 31 faders, from 20 Hz to 20 kHz, one for each third of an octave. Each sets its band from −12 to +12 dB in steps of 0.5 dB. They start at 0 dB. |
+| 4 | **FLAT** | Sets the 31 faders of the shown output to 0 dB. The other outputs do not change. |
+
+#### How to correct one loudspeaker
+
+1. On the M419, step PINK NOISE to the output.
+2. On the M419B, push the key of the same output.
+3. Push FLAT.
+4. Measure the noise at the listening place with a third-octave meter.
+5. Pull down the faders of the bands that are too loud.
+6. On the M419, step PINK NOISE to OFF.
+
+**Result:** The measured noise follows the curve that you want for the room.
+
+#### How to compare two outputs
+
+1. Push the key of the first output and look at the faders.
+2. Push the key of the second output and look again.
+3. Correct the fader that differs without a reason.
+
+**Result:** The left and the right side have nearly the same correction.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| A fader moves, but the sound of the loudspeaker stays the same. | The faders show a different output. | Read the output screen, and push the key of the correct output. |
+| The output screen is red. | The FORMAT of the M419 does not have this output. | Select a FORMAT with this output on the M419. |
+| The faders move, but nothing changes in the room. | The M419 has no input, or the Audio Tap does not run. | Pick an input on the M419, and start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- The faders of an output stay in place when you select another output.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

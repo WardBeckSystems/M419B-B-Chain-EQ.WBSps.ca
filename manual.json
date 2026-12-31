@@ -1,0 +1,83 @@
+{
+  "modules": [
+    {
+      "model": "M419B",
+      "name": "B-Chain EQ",
+      "purpose": "The M419B corrects the tone of each loudspeaker in a cinema. The B-chain is the path from the processor to the listener: amplifier, loudspeaker and room. Each output has its own 31 faders.",
+      "works": "The M419B has no RECEIVER. It works inside the M419 Cinema Processor, on the way to its outputs. One module has the front outputs, one the surround outputs and one the height outputs. The faders show one output at a time.",
+      "controls": [
+        {
+          "name": "Output screen",
+          "does": "Names the output that the faders show. It is green when the output plays, and red when the FORMAT of the M419 does not have it.",
+          "match": [
+            ".bce-scr"
+          ]
+        },
+        {
+          "name": "Output keys",
+          "does": "Select the output that the faders show. FRONT has L, R, C, LFE1 and LFE2; the other modules have the surround and the height outputs.",
+          "match": [
+            ".bce-key"
+          ]
+        },
+        {
+          "name": "Faders",
+          "does": "31 faders, from 20 Hz to 20 kHz, one for each third of an octave. Each sets its band from −12 to +12 dB in steps of 0.5 dB. They start at 0 dB.",
+          "match": [
+            ".ir-knob"
+          ]
+        },
+        {
+          "name": "FLAT",
+          "does": "Sets the 31 faders of the shown output to 0 dB. The other outputs do not change.",
+          "match": [
+            "flat"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "correct one loudspeaker",
+          "steps": [
+            "On the M419, step PINK NOISE to the output.",
+            "On the M419B, push the key of the same output.",
+            "Push FLAT.",
+            "Measure the noise at the listening place with a third-octave meter.",
+            "Pull down the faders of the bands that are too loud.",
+            "On the M419, step PINK NOISE to OFF."
+          ],
+          "result": "The measured noise follows the curve that you want for the room."
+        },
+        {
+          "title": "compare two outputs",
+          "steps": [
+            "Push the key of the first output and look at the faders.",
+            "Push the key of the second output and look again.",
+            "Correct the fader that differs without a reason."
+          ],
+          "result": "The left and the right side have nearly the same correction."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "A fader moves, but the sound of the loudspeaker stays the same.",
+          "cause": "The faders show a different output.",
+          "remedy": "Read the output screen, and push the key of the correct output."
+        },
+        {
+          "sign": "The output screen is red.",
+          "cause": "The FORMAT of the M419 does not have this output.",
+          "remedy": "Select a FORMAT with this output on the M419."
+        },
+        {
+          "sign": "The faders move, but nothing changes in the room.",
+          "cause": "The M419 has no input, or the Audio Tap does not run.",
+          "remedy": "Pick an input on the M419, and start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "The faders of an output stay in place when you select another output."
+      ]
+    }
+  ]
+}
