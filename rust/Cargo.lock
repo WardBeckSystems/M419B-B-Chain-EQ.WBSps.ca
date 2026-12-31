@@ -4,12 +4,12 @@ version = 4
 
 [[package]]
 name = "wbs-bchain"
-version = "26.12.22"
+version = "26.12.30"
 dependencies = [
  "wbs-filter-design",
 ]
 
 [[package]]
 name = "wbs-filter-design"
-version = "26.12.22"
-source = "git+https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#b1103d4761d7d1f8ba5533f42a72f4982275a020"
+version = "26.12.30"
+source = "git+https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#330cb6cf2c44ee3fa30242064b1250e376b25be6"

@@ -10,7 +10,7 @@
 //!
 //! Build with it: `examples/use_it.rs`.
 
-use wbs_filter_design::biquad::{self, Cascade, Coef};
+use wbs_filter_design::biquad::{self, Cascade, Coefficients};
 use wbs_filter_design::rbj::{self, Shape};
 pub use wbs_filter_design::THIRD_OCTAVES;
 
@@ -41,9 +41,9 @@ impl BChain {
         for (gain, wanted) in self.gains.iter_mut().zip(gains) {
             *gain = wanted.clamp(-GAIN_RANGE_DECIBELS, GAIN_RANGE_DECIBELS);
         }
-        let quality_factor = rbj::q_of_width(1.0 / 3.0);
+        let quality_factor = rbj::quality_of_width(1.0 / 3.0);
         let sample_rate = self.rate;
-        let sections: Vec<Coef> = (0..BANDS)
+        let sections: Vec<Coefficients> = (0..BANDS)
             .filter(|&band| self.gains[band].abs() > 1e-6 && THIRD_OCTAVES[band] < sample_rate * 0.45)
             .map(|band| rbj::section_matched(Shape::Bell, THIRD_OCTAVES[band], quality_factor, self.gains[band], sample_rate))
             .collect();
@@ -64,7 +64,7 @@ impl BChain {
     /// Gives the response at `frequency` hertz, decibels. Why: the face could draw it; the tests check it. (The name is
     /// read by the M419 Cinema Processor: kept until it moves with it.)
     pub fn decibels_at(&self, frequency: f64) -> f64 {
-        biquad::db(self.cascade.coefs(), frequency, self.rate)
+        biquad::decibels(self.cascade.sections(), frequency, self.rate)
     }
 }
 
