@@ -30,12 +30,40 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/cinema/in-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/cinema/in-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/cinema/in-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "cinema/c/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -44,6 +72,7 @@
         },
         {
           "path": "cinema/c/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -52,10 +81,12 @@
         },
         {
           "path": "cinema/c/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/format",
+          "group": "parameter",
           "kind": "enum",
           "options": [
             "5.1",
@@ -67,10 +98,12 @@
         },
         {
           "path": "cinema/input",
+          "group": "parameter",
           "kind": "text"
         },
         {
           "path": "cinema/l/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -79,6 +112,7 @@
         },
         {
           "path": "cinema/l/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -87,10 +121,12 @@
         },
         {
           "path": "cinema/l/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/lfe1/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -99,6 +135,7 @@
         },
         {
           "path": "cinema/lfe1/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -107,10 +144,12 @@
         },
         {
           "path": "cinema/lfe1/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/lfe2/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -119,6 +158,7 @@
         },
         {
           "path": "cinema/lfe2/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -127,10 +167,12 @@
         },
         {
           "path": "cinema/lfe2/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/lrs/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -139,6 +181,7 @@
         },
         {
           "path": "cinema/lrs/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -147,10 +190,12 @@
         },
         {
           "path": "cinema/lrs/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/lss/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -159,6 +204,7 @@
         },
         {
           "path": "cinema/lss/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -167,10 +213,12 @@
         },
         {
           "path": "cinema/lss/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/ltf/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -179,6 +227,7 @@
         },
         {
           "path": "cinema/ltf/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -187,10 +236,12 @@
         },
         {
           "path": "cinema/ltf/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/ltr/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -199,6 +250,7 @@
         },
         {
           "path": "cinema/ltr/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -207,10 +259,12 @@
         },
         {
           "path": "cinema/ltr/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/mode",
+          "group": "parameter",
           "kind": "enum",
           "options": [
             "passive",
@@ -220,6 +274,7 @@
         },
         {
           "path": "cinema/noise",
+          "group": "parameter",
           "kind": "enum",
           "options": [
             "off",
@@ -241,6 +296,7 @@
         },
         {
           "path": "cinema/noise_level",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 0.0,
@@ -249,6 +305,7 @@
         },
         {
           "path": "cinema/r/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -257,6 +314,7 @@
         },
         {
           "path": "cinema/r/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -265,10 +323,12 @@
         },
         {
           "path": "cinema/r/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/rrs/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -277,6 +337,7 @@
         },
         {
           "path": "cinema/rrs/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -285,10 +346,12 @@
         },
         {
           "path": "cinema/rrs/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/rss/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -297,6 +360,7 @@
         },
         {
           "path": "cinema/rss/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -305,10 +369,12 @@
         },
         {
           "path": "cinema/rss/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/rtf/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -317,6 +383,7 @@
         },
         {
           "path": "cinema/rtf/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -325,10 +392,12 @@
         },
         {
           "path": "cinema/rtf/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/rtr/delay",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 50.0,
@@ -337,6 +406,7 @@
         },
         {
           "path": "cinema/rtr/level",
+          "group": "parameter",
           "kind": "number",
           "min": -40.0,
           "max": 12.0,
@@ -345,10 +415,12 @@
         },
         {
           "path": "cinema/rtr/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "cinema/surround",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 30.0,
