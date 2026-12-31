@@ -123,11 +123,7 @@ Hold the model number M419B for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#cinema-2](https://xtm.wbsps.ca/#cinema-2). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the key of an output.
-2. WATCH the screen name that output.
-3. PUSH FLAT to set all 31 to 0.
-4. SET the 31 faders to flatten the room.
-5. LISTEN: the tone of that loudspeaker changes.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 Start on the M419 beside it: PINK NOISE on one loudspeaker, an analyser in the middle of the seats. Here, push the key of
