@@ -9,5 +9,5 @@ fn main() {
     chain.set(&gains, 48000);
     let out: Vec<f64> = (0..480).map(|sample_index| chain.run((sample_index as f64 * 0.1309).sin() * 0.1)).collect();
     assert_eq!(out.len(), 480);
-    assert!((chain.db(1000.0) - 6.0).abs() < 0.05);
+    assert!((chain.decibels_at(1000.0) - 6.0).abs() < 0.05);
 }

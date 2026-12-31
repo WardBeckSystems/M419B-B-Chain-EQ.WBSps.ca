@@ -18,7 +18,7 @@ pub use wbs_filter_design::THIRD_OCTAVES;
 pub const BANDS: usize = 31;
 /// The gain range of a band, decibels. Why: a room correction, not a tone control. (The name is read by the M419
 /// Cinema Processor: kept until it moves with it.)
-pub const EQ_DB: f64 = 12.0;
+pub const GAIN_RANGE_DECIBELS: f64 = 12.0;
 
 /// One output's B-chain: the gains and the bells they make.
 pub struct BChain {
@@ -33,13 +33,13 @@ impl BChain {
         BChain { gains: [0.0; BANDS], rate: rate.max(8000) as f64, cascade: Cascade::new(BANDS) }
     }
 
-    /// Sets the 31 gains (decibels, clamped to ±`EQ_DB`) and the rate, and designs the bells again (a flat band is no
+    /// Sets the 31 gains (decibels, clamped to ±`GAIN_RANGE_DECIBELS`) and the rate, and designs the bells again (a flat band is no
     /// bell; a band above 0.45 × the rate is left out). The filter state is kept. Why: the API changes the gains while
     /// audio runs.
     pub fn set(&mut self, gains: &[f64; BANDS], rate: u32) {
         self.rate = rate.max(8000) as f64;
         for (gain, wanted) in self.gains.iter_mut().zip(gains) {
-            *gain = wanted.clamp(-EQ_DB, EQ_DB);
+            *gain = wanted.clamp(-GAIN_RANGE_DECIBELS, GAIN_RANGE_DECIBELS);
         }
         let quality_factor = rbj::q_of_width(1.0 / 3.0);
         let sample_rate = self.rate;
@@ -63,7 +63,7 @@ impl BChain {
 
     /// Gives the response at `frequency` hertz, decibels. Why: the face could draw it; the tests check it. (The name is
     /// read by the M419 Cinema Processor: kept until it moves with it.)
-    pub fn db(&self, frequency: f64) -> f64 {
+    pub fn decibels_at(&self, frequency: f64) -> f64 {
         biquad::db(self.cascade.coefs(), frequency, self.rate)
     }
 }
@@ -84,7 +84,7 @@ mod tests {
             let sample = (sample_index as f64 * 0.37).sin();
             assert_eq!(chain.run(sample), sample);
         }
-        assert!(chain.db(1000.0).abs() < 1e-12);
+        assert!(chain.decibels_at(1000.0).abs() < 1e-12);
     }
 
     #[test]
@@ -93,8 +93,8 @@ mod tests {
         gains[band(1000.0)] = 6.0;
         let mut chain = BChain::new(48000);
         chain.set(&gains, 48000);
-        assert!((chain.db(1000.0) - 6.0).abs() < 0.05, "{:.3}", chain.db(1000.0));
-        assert!(chain.db(250.0).abs() < 0.3 && chain.db(4000.0).abs() < 0.3);
+        assert!((chain.decibels_at(1000.0) - 6.0).abs() < 0.05, "{:.3}", chain.decibels_at(1000.0));
+        assert!(chain.decibels_at(250.0).abs() < 0.3 && chain.decibels_at(4000.0).abs() < 0.3);
         // a −12 decibels cut at 63 hertz, and a sine there measured through the filter
         let mut gains = [0.0; BANDS];
         gains[band(63.0)] = -12.0;
@@ -117,12 +117,12 @@ mod tests {
     fn gains_clamp_and_high_bands_drop_at_low_rates() {
         let mut chain = BChain::new(48000);
         chain.set(&[20.0; BANDS], 48000);
-        assert!(chain.gains().iter().all(|gain| *gain == EQ_DB));
+        assert!(chain.gains().iter().all(|gain| *gain == GAIN_RANGE_DECIBELS));
         // at 32 kilohertz the 16 kilohertz and 20 kilohertz bands are above 0.45 × the rate: no bell, so no gain at
         // 20 kilohertz beyond its neighbours'
         let mut gains = [0.0; BANDS];
         gains[BANDS - 1] = 12.0;
         chain.set(&gains, 32000);
-        assert!(chain.db(10000.0).abs() < 1e-9);
+        assert!(chain.decibels_at(10000.0).abs() < 1e-9);
     }
 }
