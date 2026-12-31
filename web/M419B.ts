@@ -51,20 +51,20 @@ const frequencyName = (frequency: number) => (frequency >= 1000 ? `${frequency /
 
 /** The fader of band `band` (0 … 30). Why: the panel draws it; the rack's drag turns it by the same range. */
 export const fader = (band: number): PanelKnob => ({
-  kind: 'knob', key: `g${band + 1}`, label: `${frequencyName(CENTRES[band]!)} Hz`, at: [FIRST_FADER + ((LAST_FADER - FIRST_FADER) * band) / (BANDS - 1), MIDDLE], d: 4.7, fader: TRAVEL,
-  min: -GAIN_RANGE_DECIBELS, max: GAIN_RANGE_DECIBELS, step: 0.5, unit: 'dB', cap: 'white',
+  kind: 'knob', key: `g${band + 1}`, label: `${frequencyName(CENTRES[band]!)} Hz`, at: [FIRST_FADER + ((LAST_FADER - FIRST_FADER) * band) / (BANDS - 1), MIDDLE], diameter: 4.7, fader: TRAVEL,
+  minimum: -GAIN_RANGE_DECIBELS, maximum: GAIN_RANGE_DECIBELS, step: 0.5, unit: 'dB', cap: 'white',
   ticks: band ? 1 : 9, scale: band ? [] : [[-12, '-12'], [-6, '-6'], [0, '0'], [6, '+6'], [12, '+12']],
 });
 
 /** The panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 8,
+  width: PANEL_WIDTH, top: 196, bottom: 8,
   items: [
-    { kind: 'html', key: 'keys', at: [PANEL_WIDTH / 2, 182], w: PANEL_WIDTH - 12 },
-    ...CENTRES.flatMap((frequency, band): PanelItem[] => [fader(band), { kind: 'text', at: [fader(band).at[0], band % 2 ? 33.5 : 37], s: frequencyName(frequency), size: 1.9 }]),
-    { kind: 'text', at: [FIRST_FADER - 9, 30.5], s: 'Hz', size: 2.1 },
-    { kind: 'push', key: 'flat', label: 'FLAT (the shown output\'s 31 faders to 0)', at: [PANEL_WIDTH / 2, 18], d: 8, colour: 'white' },
-    { kind: 'text', at: [PANEL_WIDTH / 2 + 11, 18], s: 'FLAT', size: 2.4 },
+    { kind: 'html', key: 'keys', at: [PANEL_WIDTH / 2, 182], width: PANEL_WIDTH - 12 },
+    ...CENTRES.flatMap((frequency, band): PanelItem[] => [fader(band), { kind: 'text', at: [fader(band).at[0], band % 2 ? 33.5 : 37], text: frequencyName(frequency), size: 1.9 }]),
+    { kind: 'text', at: [FIRST_FADER - 9, 30.5], text: 'Hz', size: 2.1 },
+    { kind: 'push', key: 'flat', label: 'FLAT (the shown output\'s 31 faders to 0)', at: [PANEL_WIDTH / 2, 18], diameter: 8, colour: 'white' },
+    { kind: 'text', at: [PANEL_WIDTH / 2 + 11, 18], text: 'FLAT', size: 2.4 },
   ],
 };
 
